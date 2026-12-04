@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Taiga Test Sonuç Raporu</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:24px;color:#1f2328}
+h1{margin:0 0 4px} .ozet{margin:12px 0 20px;font-size:18px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border:1px solid #d0d7de;padding:6px 8px;vertical-align:top;text-align:left}
+th{background:#f6f8fa} tr.baslik td{background:#eef4ff;font-weight:600}
+pre{margin:0;white-space:pre-wrap;font-family:Consolas,monospace;font-size:12px}
+pre.hata{color:#cf222e;margin-top:6px}
+</style></head><body>
+<h1>Taiga Kabul Testleri – Sonuç ve İzlenebilirlik Raporu</h1>
+<div>Çalıştırma: 01.12.2026 09:00 · Hedef: http://localhost:9000</div>
+<div class="ozet">Toplam <b>30</b> test · <span style="color:#1a7f37"><b>30 geçti</b></span>
+ · <span style="color:#cf222e"><b>0 geçmedi</b></span></div>
+<table><tr><th>Hikâye</th><th>Kabul Kriteri</th><th>Senaryo</th><th>Tür</th>
+<th>Given-When-Then</th><th>Otomatik Test</th><th>Sonuç</th></tr>
+<tr class="baslik"><td colspan="7">US1 – Bir kullanıcı olarak sisteme kullanıcı adı ve şifremle giriş yapmak istiyorum, böylece yetkim olan projelere erişebilirim.</td></tr><tr><td>US1</td><td>AC1</td><td>TS-US1-01</td><td>pozitif</td><td><pre>Given  sistemde &#x27;admin&#x27; kullanıcısı kayıtlıdır
+When   doğru kullanıcı adı ve şifre ile POST /auth isteği gönderilir
+Then   yanıt 200 döner ve gövdede boş olmayan bir auth_token bulunur</pre></td><td><code>test_US1_AC1_dogru_bilgilerle_giris_token_doner</code><br><small>0.08 sn</small></td><td style="color:#1a7f37;font-weight:bold">GEÇTİ</td></tr><tr><td>US1</td><td>AC2</td><td>TS-US1-02</td><td>negatif</td><td><pre>Given  sistemde &#x27;admin&#x27; kullanıcısı kayıtlıdır
+When   yanlış şifre ile giriş denenir
+Then   yanıt 401 döner, hata kodu &#x27;invalid_credentials&#x27; olur ve token verilmez</pre></td><td><code>test_US1_AC2_yanlis_sifre_ile_giris_reddedilir</code><br><small>0.08 sn</small></td><td style="color:#1a7f37;font-weight:bold">GEÇTİ</td></tr><tr><td>US1</td><td>AC2</td><td>TS-US1-03</td><td>negatif</td><td><pre>Given  &#x27;olmayan_kullanici&#x27; adında bir kullanıcı yoktur
+When   bu kullanıcı adıyla giriş denenir
+Then   yanıt 401 döner</pre></td><td><code>test_US1_AC2_kayitli_olmayan_kullanici_giris_yapamaz</code><br><small>0.01 sn</small></td><td style="color:#1a7f37;font-weight:bold">GEÇTİ</td></tr><tr><td>US1</td><td>AC3</td><td>TS-US1-04</td><td>negatif</td><td><pre>Given  giriş ekranındayım
+When   kullanıcı adı ve şifre boş gönderilir
+Then   yanıt 400 (geçersiz istek) döner</pre></td><td><code>test_US1_AC3_bos_alanlarla_giris_reddedilir</code><br><small>0.01 sn</small></td><td style="color:#1a7f37;font-weight:bold">GEÇTİ</td></tr><tr><td>US1</td><td>AC4</td><td>TS-US1-05</td><td>pozitif</td><td><pre>Given  admin başarıyla giriş yapıp token almıştır
+When   bu token ile GET /users/me istenir
+Then   yanıt 200 döner ve kendi kullanıcı bilgileri gelir</pre></td><td><code>test_US1_AC4_alinan_token_ile_korumali_kaynaga_erisilir</code><br><small>0.09 sn</small></td><td style="color:#1a7f37;font-weight:bold">GEÇTİ</td></tr><tr><td>US1</td><td>AC4</td><td>TS-US1-06</td><td>negatif</td><td><pre>Given  geçersiz bir token (&#x27;abc&#x27;) vardır
+When   bu token ile GET /users/me istenir
+Then   yanıt 401 döner</pre></td><td><code>test_US1_AC4_gecersiz_token_ile_erisim_reddedilir</code><br><small>0.02 sn</small></td><td style="color:#1a7f37;font-weight:bold">GEÇTİ</td></tr><tr class="baslik"><td colspan="7">US2 – Bir Product Owner olarak backlog&#x27;a kullanıcı hikâyesi eklemek istiyorum, böylece ekip yapılacak işleri görebilir.</td></tr><tr><td>US2</td><td>AC1</td><td>TS-US2-01</td><td>pozitif</td><td><pre>Given  PO olarak giriş yapmışım ve projem açık
+When   &#x27;Kullanıcı şifresini sıfırlayabilmeli&#x27; başlıklı hikâye eklerim
+Then   yanıt 201 döner, hikâyeye bir ref numarası atanır ve durumu &#x27;New&#x27; olur</pre></td><td><code>test_US2_AC1_baslikli_hikaye_olusturulur</code><br><small>0.09 sn</small></td><td style="color:#1a7f37;font-weight:bold">GEÇTİ</td></tr><tr><td>US2</td><td>AC2</td><td>TS-US2-02</td><td>pozitif</td><td><pre>Given  backlog&#x27;da N hikâye vardır
+When   yeni bir hikâye eklenir
+Then   backlog listesinde N+1 hikâye bulunur ve yeni hikâye listededir</pre></td><td><code>test_US2_AC2_eklenen_hikaye_backlogda_listelenir</code><br><small>0.20 sn</small></td><td style="color:#1a7f37;font-weight:bold">GEÇTİ</td></tr><tr><td>US2</td><td>AC3</td><td>TS-US2-03</td><td>negatif</td><td><pre>Given  PO olarak giriş yapmışım
+When   başlığı boş bir hikâye eklemeye çalışırım
+Then   yanıt 400 döner, &#x27;subject&#x27; alanı için hata gelir ve backlog değişmez</pre></td><td><code>test_US2_AC3_bos_baslikli_hikaye_reddedilir</code><br><small>0.12 sn</small></td><td style="color:#1a7f37;font-weight:bold">GEÇTİ</td></tr><tr><td>US2</td><td>AC4</td><td>TS-US2-04</td><td>negatif</td><td><pre>Given  giriş yapmamış (token&#x27;sız) bir ziyaretçiyim
+When   hikâye eklemeye çalışırım
+Then   yanıt 401 döner</pre></td><td><code>test_US2_AC4_giris_yapmadan_hikaye_eklenemez</code><br><small>0.02 sn</small></td><td style="color:#1a7f37;font-weight:bold">GEÇTİ</td></tr><tr class="baslik"><td colspan="7">US3 – Bir Product Owner olarak hikâyenin durumunu güncellemek istiyorum, böylece ekip işin hangi aşamada olduğunu takip edebilir.</td></tr><tr><td>US3</td><td>AC1</td><td>TS-US3-01</td><td>pozitif</td><td><pre>Given  durumu &#x27;New&#x27; olan bir hikâye vardır (version = v)
+When   durumu &#x27;In progress&#x27; olarak güncellenir
+Then   yanıt 200 döner, durum &#x27;In progress&#x27; olur ve version v+1 olur</pre></td><td><code>test_US3_AC1_durum_new_den_in_progress_e_gecer</code><br><small>0.07 sn</small></td><td style="color:#1a7f37;font-weight:bold">GEÇTİ</td></tr><tr><td>US3</td><td>AC2</td><td>TS-US3-02</td><td>alternatif</td><td><pre>Given  açık (is_closed = False) bir hikâye vardır
+When   durumu doğrudan &#x27;Done&#x27; yapılır (ara aşamalar atlanır)
+Then   yanıt 200 döner ve hikâye kapalı (is_closed = True) olarak işaretlenir</pre></td><td><code>test_US3_AC2_done_durumuna_gelen_hikaye_kapanir</code><br><small>0.08 sn</small></td><td style="color:#1a7f37;font-weight:bold">GEÇTİ</td></tr><tr><td>US3</td><td>AC3</td><td>TS-US3-03</td><td>negatif</td><td><pre>Given  bir hikâye vardır
+When   var olmayan bir durum ID&#x27;si (999999) ile güncelleme yapılır
+Then   yanıt 400 döner ve hikâyenin durumu değişmez</pre></td><td><code>test_US3_AC3_gecersiz_durum_reddedilir</code><br><small>0.07 sn</small></td><td style="color:#1a7f37;font-weight:bold">GEÇTİ</td></tr><tr><td>US3</td><td>AC4</td><td>TS-US3-04</td><td>negatif</td><td><pre>Given  bir hikâye vardır
+When   &#x27;version&#x27; alanı gönderilmeden güncelleme yapılır
+Then   yanıt 400 döner (eşzamanlı düzenleme koruması)</pre></td><td><code>test_US3_AC4_version_olmadan_guncelleme_reddedilir</code><br><small>0.03 sn</small></td><td style="color:#1a7f37;font-weight:bold">GEÇTİ</td></tr><tr class="baslik"><td colspan="7">US4 – Bir Product Owner olarak sprint oluşturup hikâyeleri sprinte atamak istiyorum, böylece iki haftalık çalışmayı planlayabilirim.</td></tr><tr><td>US4</td><td>AC1</td><td>TS-US4-01</td><td>pozitif</td><td><pre>Given  PO olarak giriş yapmışım
+When   başlangıcı bugün, bitişi 14 gün sonra olan &#x27;Sprint A&#x27; oluştururum
+Then   yanıt 201 döner ve sprint tarihleri gönderdiğim gibi kaydedilir</pre></td><td><code>test_US4_AC1_gecerli_tarihlerle_sprint_olusturulur</code><br><small>0.10 sn</small></td><td style="color:#1a7f37;font-weight:bold">GEÇTİ</td></tr><tr><td>US4</td><td>AC2</td><td>TS-US4-02</td><td>negatif</td><td><pre>Given  PO olarak giriş yapmışım
+When   bitiş tarihi başlangıçtan önce olan bir sprint oluşturmaya çalışırım
+Then   yanıt 400 döner ve tarih hatası mesajı gelir</pre></td><td><code>test_US4_AC2_bitisi_baslangictan_once_olan_sprint_reddedilir</code><br><small>0.01 sn</small></td><td style="color:#1a7f37;font-weight:bold">GEÇTİ</td></tr><tr><td>US4</td><td>AC3</td><td>TS-US4-03</td><td>negatif</td><td><pre>Given  projede &#x27;Sprint X&#x27; adında bir sprint vardır
+When   aynı adla ikinci bir sprint oluşturulmaya çalışılır
+Then   yanıt 400 döner ve &#x27;name&#x27; alanı için hata gelir</pre></td><td><code>test_US4_AC3_ayni_isimde_ikinci_sprint_reddedilir</code><br><small>0.01 sn</small></td><td style="color:#1a7f37;font-weight:bold">GEÇTİ</td></tr><tr><td>US4</td><td>AC4</td><td>TS-US4-04</td><td>alternatif</td><td><pre>Given  backlog&#x27;da sprinte atanmamış bir hikâye ve boş bir sprint vardır
+When   hikâye sprinte atanır
+Then   yanıt 200 döner ve hikâye sprintin hikâye listesinde görünür</pre></td><td><code>test_US4_AC4_backlogdaki_hikaye_sprinte_tasinir</code><br><small>0.09 sn</small></td><td style="color:#1a7f37;font-weight:bold">GEÇTİ</td></tr><tr class="baslik"><td colspan="7">US5 – Bir geliştirici olarak bir hikâyeye görev eklemek istiyorum, böylece işi küçük parçalara bölebilirim.</td></tr><tr><td>US5</td><td>AC1</td><td>TS-US5-01</td><td>pozitif</td><td><pre>Given  &#x27;back&#x27; rolünde proje üyesi bir geliştiriciyim ve bir hikâye vardır
+When   hikâyeye &#x27;Veritabanı tablosunu oluştur&#x27; görevini eklerim
+Then   yanıt 201 döner ve görev o hikâyeye bağlı olur</pre></td><td><code>test_US5_AC1_gelistirici_hikayeye_gorev_ekler</code><br><small>0.07 sn</small></td><td style="color:#1a7f37;font-weight:bold">GEÇTİ</td></tr><tr><td>US5</td><td>AC2</td><td>TS-US5-02</td><td>pozitif</td><td><pre>Given  bir hikâyeye 2 görev eklenmiştir
+When   o hikâyenin görevleri listelenir
+Then   listede tam olarak bu 2 görev bulunur</pre></td><td><code>test_US5_AC2_hikayenin_gorevleri_listelenir</code><br><small>0.16 sn</small></td><td style="color:#1a7f37;font-weight:bold">GEÇTİ</td></tr><tr><td>US5</td><td>AC3</td><td>TS-US5-03</td><td>negatif</td><td><pre>Given  geliştirici olarak giriş yapmışım
+When   başlığı boş bir görev eklemeye çalışırım
+Then   yanıt 400 döner ve hikâyenin görev listesi boş kalır</pre></td><td><code>test_US5_AC3_bos_baslikli_gorev_reddedilir</code><br><small>0.07 sn</small></td><td style="color:#1a7f37;font-weight:bold">GEÇTİ</td></tr><tr class="baslik"><td colspan="7">US6 – Bir paydaş (stakeholder) olarak projedeki hikâyeleri görmek ve hata bildirmek istiyorum, ancak planı değiştirememeliyim; böylece ilerlemeyi bozmadan takip ederim.</td></tr><tr><td>US6</td><td>AC1</td><td>TS-US6-01</td><td>pozitif</td><td><pre>Given  projede &#x27;stakeholder&#x27; rolünde üyeyim ve backlog&#x27;da bir hikâye vardır
+When   backlog&#x27;u listelerim
+Then   yanıt 200 döner ve hikâye listede görünür</pre></td><td><code>test_US6_AC1_paydas_hikayeleri_goruntuler</code><br><small>0.04 sn</small></td><td style="color:#1a7f37;font-weight:bold">GEÇTİ</td></tr><tr><td>US6</td><td>AC2</td><td>TS-US6-02</td><td>negatif</td><td><pre>Given  &#x27;stakeholder&#x27; rolündeyim
+When   yeni bir hikâye eklemeye çalışırım
+Then   yanıt 403 (yetkisiz) döner</pre></td><td><code>test_US6_AC2_paydas_hikaye_ekleyemez</code><br><small>0.06 sn</small></td><td style="color:#1a7f37;font-weight:bold">GEÇTİ</td></tr><tr><td>US6</td><td>AC3</td><td>TS-US6-03</td><td>negatif</td><td><pre>Given  &#x27;stakeholder&#x27; rolündeyim ve bir hikâye vardır
+When   hikâyenin başlığını değiştirmeye çalışırım
+Then   yanıt 403 döner ve başlık değişmez</pre></td><td><code>test_US6_AC3_paydas_hikayeyi_degistiremez</code><br><small>0.10 sn</small></td><td style="color:#1a7f37;font-weight:bold">GEÇTİ</td></tr><tr><td>US6</td><td>AC3</td><td>TS-US6-04</td><td>negatif</td><td><pre>Given  &#x27;stakeholder&#x27; rolündeyim ve bir hikâye vardır
+When   hikâyeyi silmeye çalışırım
+Then   yanıt 403 döner ve hikâye hâlâ mevcuttur</pre></td><td><code>test_US6_AC3_paydas_hikayeyi_silemez</code><br><small>0.07 sn</small></td><td style="color:#1a7f37;font-weight:bold">GEÇTİ</td></tr><tr><td>US6</td><td>AC3</td><td>TS-US6-05</td><td>negatif</td><td><pre>Given  &#x27;stakeholder&#x27; rolündeyim
+When   bir hikâyeye görev eklemeye çalışırım
+Then   yanıt 403 döner</pre></td><td><code>test_US6_AC3_paydas_gorev_ekleyemez</code><br><small>0.06 sn</small></td><td style="color:#1a7f37;font-weight:bold">GEÇTİ</td></tr><tr><td>US6</td><td>AC4</td><td>TS-US6-06</td><td>alternatif</td><td><pre>Given  &#x27;stakeholder&#x27; rolündeyim (hikâye ekleyemiyorum)
+When   alternatif yol olarak &#x27;Giriş butonu çalışmıyor&#x27; başlıklı bir hata (issue) bildiririm
+Then   yanıt 201 döner ve hata kaydı oluşur</pre></td><td><code>test_US6_AC4_paydas_hata_bildirebilir</code><br><small>0.11 sn</small></td><td style="color:#1a7f37;font-weight:bold">GEÇTİ</td></tr><tr class="baslik"><td colspan="7">US7 – Bir proje sahibi olarak özel projemin yalnızca üyeler tarafından görülmesini istiyorum, böylece proje bilgileri dışarı sızmaz.</td></tr><tr><td>US7</td><td>AC1</td><td>TS-US7-01</td><td>pozitif</td><td><pre>Given  özel bir proje vardır ve ben bu projenin üyesiyim
+When   projenin detayını açarım
+Then   yanıt 200 döner</pre></td><td><code>test_US7_AC1_uye_ozel_projeyi_gorur</code><br><small>0.02 sn</small></td><td style="color:#1a7f37;font-weight:bold">GEÇTİ</td></tr><tr><td>US7</td><td>AC2</td><td>TS-US7-02</td><td>negatif</td><td><pre>Given  özel bir proje vardır ve ben bu projenin üyesi değilim
+When   projenin detayını açmaya çalışırım
+Then   yanıt 403 döner</pre></td><td><code>test_US7_AC2_uye_olmayan_ozel_projeyi_goremez</code><br><small>0.02 sn</small></td><td style="color:#1a7f37;font-weight:bold">GEÇTİ</td></tr><tr><td>US7</td><td>AC2</td><td>TS-US7-03</td><td>negatif</td><td><pre>Given  özel projede bir hikâye vardır ve ben üye değilim
+When   hikâyeyi doğrudan ID&#x27;si ile açmaya çalışırım
+Then   yanıt 403 döner
+And    projenin hikâye listesini istediğimde boş liste döner</pre></td><td><code>test_US7_AC2_uye_olmayan_hikayeleri_goremez</code><br><small>0.03 sn</small></td><td style="color:#1a7f37;font-weight:bold">GEÇTİ</td></tr>
+</table></body></html>
