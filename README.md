@@ -61,3 +61,7 @@ taiga-test-otomasyonu/
 ├── pytest.ini                                                    # pytest ve özel marker (@pytest.mark.iz) yapılandırması
 ├── README.md
 └── requirements.txt                                              # Python bağımlılıkları
+
+
+
+.
